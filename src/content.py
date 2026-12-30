@@ -1,7 +1,9 @@
 """All website text in English (the source). Translations live in i18n/<lang>.json with the same keys.
 Facts only from the owner, the old site and UniEra's own public Instagram posts."""
 
-LANGS = [("en", "English"), ("ru", "Русский"), ("ko", "한국어"), ("vi", "Tiếng Việt"), ("tr", "Türkçe"), ("az", "Azərbaycanca")]
+LANGS = [("en", "English"), ("ru", "Русский"), ("ko", "한국어"), ("vi", "Tiếng Việt"), ("tr", "Türkçe"), ("az", "Azərbaycanca"),
+         ("zh", "中文"), ("ar", "العربية"), ("he", "עברית")]
+RTL = {"ar", "he"}
 
 EN = {
     # navigation and shared
@@ -21,7 +23,7 @@ EN = {
     "hero_lead": "UniEra is a boutique, AI-powered admissions consultancy. Our mentors are current and former professionals at Meta, Deloitte, EY and leading AI labs who want to help the next generation get in, from the US and from anywhere in the world.",
     "hero_cta1": "Book a free first call", "hero_cta2": "See our results",
     "live_title": "Latest acceptances", "live_badge": "Live",
-    "lang_note": "Support in English, Russian, Korean, Vietnamese, Turkish and Azerbaijani",
+    "lang_note": "Support in English, Russian, Korean, Vietnamese, Turkish, Azerbaijani, Chinese, Arabic and Hebrew",
 
     # home: logos
     "logos_title": "Our mentors have worked at",
@@ -30,7 +32,7 @@ EN = {
     # home: numbers
     "num1": "740", "num1_pre": "$", "num1_suf": "K", "num1_label": "in scholarships for one student, Giorgi (2025)",
     "num2": "100", "num2_pre": "$", "num2_suf": "K", "num2_label": "President's Scholarship for Ramiz at the University of Miami",
-    "num3": "6", "num3_pre": "", "num3_suf": "", "num3_label": "languages we support you in",
+    "num3": "9", "num3_pre": "", "num3_suf": "", "num3_label": "languages we support you in",
     "num4": "50", "num4_pre": "", "num4_suf": "", "num4_label": "countries highlighted on our map, and we help students anywhere, remotely",
 
     # home: acceptances
@@ -67,9 +69,23 @@ EN = {
 
     # home: services
     "svc_kicker": "What we do", "svc_h2": "Services",
-    "svc1_t": "University admissions", "svc1_d": "Bachelor's, master's and PhD applications in the US, UK, Europe and Asia.",
-    "svc2_t": "English (ESL) pathways", "svc2_d": "Routes into universities through English-language programs in the US, Canada, the UK and Australia.",
-    "svc3_t": "Career consulting", "svc3_d": "CVs, interviews and career coaching from people at the companies you want to join.",
+    "svc_lead": "Everything you need to get in, in one team, plus career coaching from our mentors.",
+    "svc1_t": "Portfolio building", "svc1_d": "Find the activities, volunteer programs and projects that show who you really are.",
+    "svc1_b1": "Extracurricular and activity planning", "svc1_b2": "Volunteer and community programs", "svc1_b3": "Summer programs, competitions and projects",
+    "svc2_t": "Research and publications", "svc2_d": "Find research opportunities with faculty and programs at top universities, including the Ivy League.",
+    "svc2_b1": "Matching you with research programs and mentors", "svc2_b2": "Outreach to professors and labs at top universities", "svc2_b3": "Help preparing papers for journals and competitions (each journal decides what it publishes)",
+    "svc3_t": "Strategic university choices", "svc3_d": "A smart, balanced list of countries, universities and majors matched to your profile, goals and budget.",
+    "svc3_b1": "Reach, target and likely schools", "svc3_b2": "Country and major strategy", "svc3_b3": "Early Decision and Early Action timing",
+    "svc4_t": "Essay coaching and editing", "svc4_d": "Brainstorming, structure and careful editing. Your story in your own words: we never write it for you.",
+    "svc4_b1": "Personal statements and Common App essays", "svc4_b2": "Supplemental and scholarship essays", "svc4_b3": "Rounds of feedback and editing",
+    "svc5_t": "End-to-end application support", "svc5_d": "From the first checklist to the final submit button, we manage every step with you.",
+    "svc5_b1": "Document checklists and deadlines", "svc5_b2": "Recommendation letter guidance", "svc5_b3": "A final check of every application",
+    "svc6_t": "Financial aid and scholarships", "svc6_d": "Studying abroad is expensive. We help you find and apply for financial aid and scholarships.",
+    "svc6_b1": "Need-based aid applications (CSS Profile, FAFSA)", "svc6_b2": "Merit and external scholarships", "svc6_b3": "Comparing aid offers",
+    "svc7_t": "SAT, IELTS, TOEFL, GRE and GMAT support", "svc7_d": "A study plan, practice and test-day strategy for the exams your universities require.",
+    "svc7_b1": "Which tests you need, and when", "svc7_b2": "A personal study plan and practice", "svc7_b3": "Score-sending and test-optional strategy",
+    "svc8_t": "Career consulting", "svc8_d": "Stand out in the job market with guidance from current and former professionals at Meta, Deloitte, EY and leading AI labs.",
+    "svc8_b1": "CV and cover letter feedback", "svc8_b2": "Interview practice", "svc8_b3": "Conversations with industry professionals",
     "learn_more": "Learn more",
 
     # home: final call
@@ -84,20 +100,7 @@ EN = {
 
     # services page
     "sv_h1": "Support for every step, from your first idea to your first job.",
-    "sv_app_k": "Bachelor's, master's, PhD", "sv_app_h": "University admissions",
-    "sv_app_p": "We research, plan and guide you through the whole application, for universities in the US, UK, Europe and Asia. We match you with programs that fit your goals, profile and budget, and work with you to look for strong financial aid.",
-    "sv_app_1": "College and university lists", "sv_app_2": "Essays and personal statements: your words, our feedback",
-    "sv_app_3": "Document checklists and deadlines", "sv_app_4": "Major and career advice",
-    "sv_app_5": "Financial aid and scholarships", "sv_app_6": "Comparing offers and choosing",
-    "sv_esl_k": "English as a second language", "sv_esl_h": "ESL pathways",
-    "sv_esl_p": "A tailored route for students whose next step is an English-language program before or during university.",
-    "sv_esl_1": "Choosing the right program", "sv_esl_2": "Feedback on statements and essays", "sv_esl_3": "Recommendation letter guidance",
-    "sv_esl_4": "Gathering the right documents",
-    "sv_car_k": "Professional careers", "sv_car_h": "Career consulting",
-    "sv_car_p": "Stand out in the job market with guidance from current and former professionals at Meta, Deloitte, EY, leading AI labs and more.",
-    "sv_car_1": "CV and cover letter feedback", "sv_car_2": "Interview practice", "sv_car_3": "Career coaching",
-    "sv_car_4": "Conversations with industry professionals",
-    "sv_lang_h": "In your language", "sv_lang_p": "We work with you and your family in English, Russian, Korean, Vietnamese, Turkish or Azerbaijani.",
+    "sv_lang_h": "In your language", "sv_lang_p": "We work with you and your family in English, Russian, Korean, Vietnamese, Turkish, Azerbaijani, Chinese, Arabic or Hebrew.",
     "sv_cta_h": "Not sure which service fits?", "sv_cta_p": "Send us a message and we'll suggest the best next step. No pressure.",
 
     # about page
@@ -127,7 +130,7 @@ EN = {
     "f_who": "I am a", "f_choose": "Choose one", "f_student": "Student", "f_parent": "Parent or guardian",
     "f_school": "School or partner organization", "f_job": "Job applicant", "f_other": "Other",
     "f_name": "Full name", "f_email": "Email", "f_phone": "Phone or WhatsApp (optional)", "f_country": "Country",
-    "f_interest": "Interested in", "f_i1": "University admissions", "f_i2": "ESL pathway", "f_i3": "Career consulting",
+    "f_interest": "Interested in", "f_i1": "University admissions", "f_i2": "Test prep (SAT, IELTS, TOEFL, GRE, GMAT)", "f_i3": "Career consulting",
     "f_i4": "Partnership", "f_i5": "Working at UniEra", "f_i6": "Something else",
     "f_start": "Planned start year (optional)", "f_lang": "Preferred language", "f_msg": "Your message",
     "f_agree": "I agree that UniEra may use these details to reply to me, as described in the privacy policy. If I'm under 18, a parent or guardian knows I'm writing.",

@@ -11,7 +11,7 @@ import pathlib
 import shutil
 
 import map as worldmap
-from content import EN, LANGS
+from content import EN, LANGS, RTL
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -82,7 +82,7 @@ class Page:
         alts = "".join(f'<link rel="alternate" hreflang="{c}" href="https://theuniera.com/{"" if c == "en" else c + "/"}{name}">' for c, _ in LANGS)
         cur = dict(LANGS)[self.lang]
         return f"""<!DOCTYPE html>
-<html lang="{self.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{self.lang}"{' dir="rtl"' if self.lang in RTL else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="https://theuniera.com/assets/og.png">{alts}
@@ -166,8 +166,8 @@ class Page:
 <div class="stepper reveal" data-step="{self.T('step')}" data-of="{self.T('of')}"><div class="stepper-count"></div><ol>{steps}</ol></div></div></section>
 
 <section class="bg-paper"><div class="wrap"><span class="kicker">{self.T('svc_kicker')}</span><h2>{self.T('svc_h2')}</h2>
-<div class="grid g3" style="margin-top:28px">
-{''.join(f'<a class="card tilt reveal" href="services.html#{a}"><span class="card-num">0{i}</span><h3>{self.T(f"svc{i}_t")}</h3><p>{self.T(f"svc{i}_d")}</p><span class="more">{self.T("learn_more")} &rarr;</span></a>' for i, a in [(1, "applications"), (2, "esl"), (3, "career")])}
+<p class="lead">{self.T('svc_lead')}</p><div class="grid g4" style="margin-top:28px">
+{''.join(f'<a class="card tilt reveal" href="services.html#s{i}"><span class="card-num">0{i}</span><h3>{self.T(f"svc{i}_t")}</h3><p>{self.T(f"svc{i}_d")}</p><span class="more">{self.T("learn_more")} &rarr;</span></a>' for i in range(1, 9))}
 </div></div></section>
 
 <section class="bg-red final"><div class="wrap center">
@@ -189,15 +189,15 @@ class Page:
 <p class="small" style="margin-top:40px">{self.T('res_fine')} <a href="{IG}">Instagram @uniera.llc</a></p></div></section>""")
 
     def services_page(self):
-        def block(sid, p, n, bg=""):
-            items = "".join(f"<li>{self.T(f'sv_{p}_{i}')}</li>" for i in range(1, n + 1))
-            return (f'<section id="{sid}" class="{bg}"><div class="wrap grid g2"><div class="reveal"><span class="kicker">{self.T(f"sv_{p}_k")}</span>'
-                    f'<h2>{self.T(f"sv_{p}_h")}</h2><p>{self.T(f"sv_{p}_p")}</p></div><ul class="ticks reveal">{items}</ul></div></section>')
-        return self.render("services.html", f"{self.t['nav_services']} | UniEra Consulting", self.t["sv_app_p"], f"""
+        def block(i):
+            items = "".join(f"<li>{self.T(f'svc{i}_b{k}')}</li>" for k in range(1, 4))
+            return (f'<section id="s{i}" class="{"bg-pale" if i % 2 == 0 else ""}"><div class="wrap grid g2"><div class="reveal"><span class="card-num">0{i}</span>'
+                    f'<h2>{self.T(f"svc{i}_t")}</h2><p class="lead">{self.T(f"svc{i}_d")}</p></div><ul class="ticks reveal">{items}</ul></div></section>')
+        return self.render("services.html", f"{self.t['nav_services']} | UniEra Consulting", self.t["svc_lead"], f"""
 <section class="hero small-hero"><div class="blob b2"></div><div class="wrap hero-grid"><div class="reveal in">
-<span class="kicker">{self.T('nav_services')}</span><h1>{self.T('sv_h1')}</h1></div>
+<span class="kicker">{self.T('nav_services')}</span><h1>{self.T('sv_h1')}</h1><p class="lead">{self.T('svc_lead')}</p></div>
 <div class="arch float"><img src="{self.a('UniEra-sparrow-reading.svg')}" alt="Gigi reading"></div></div></section>
-{block('applications', 'app', 6)}{block('esl', 'esl', 4, 'bg-pale')}{block('career', 'car', 4)}
+{''.join(block(i) for i in range(1, 9))}
 <section class="bg-black"><div class="wrap grid g2" style="align-items:center"><div class="reveal"><h2>{self.T('sv_lang_h')}</h2><p>{self.T('sv_lang_p')}</p></div>
 <div class="pills reveal">{''.join(f'<span class="pill-dark">{n}</span>' for _, n in LANGS)}</div></div></section>
 <section class="bg-red"><div class="wrap center"><h2>{self.T('sv_cta_h')}</h2><p class="lead" style="margin:0 auto 24px">{self.T('sv_cta_p')}</p>
@@ -284,8 +284,8 @@ def main():
             (d / "privacy.html").write_text('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../privacy.html">', encoding="utf-8")
     (OUT / "privacy.html").write_text(privacy_page(), encoding="utf-8")
     for old, new in {"about/company": "about.html", "about/whyus": "about.html", "about/culture": "about.html",
-                     "about/locations": "about.html", "services/bmp": "services.html#applications",
-                     "services/esl": "services.html#esl", "services/professional-career": "services.html#career",
+                     "about/locations": "about.html", "services/bmp": "services.html#s5",
+                     "services/esl": "services.html", "services/professional-career": "services.html#s8",
                      "careers": "contact.html", "privacy": "privacy.html", "contact": "contact.html"}.items():
         d = OUT / old
         d.mkdir(parents=True, exist_ok=True)

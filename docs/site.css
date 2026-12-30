@@ -232,3 +232,12 @@ body.scrolled .site-head{box-shadow:0 6px 24px rgba(21,18,20,.08);backdrop-filte
 
 :lang(ko) h1,:lang(ko) h2,:lang(ko) p{word-break:keep-all}
 a[href^="tel:"]{white-space:nowrap}
+/* RTL (Arabic, Hebrew) */
+[dir=rtl] .ticks li{padding:10px 34px 10px 0}
+[dir=rtl] .ticks li:before{left:auto;right:0}
+[dir=rtl] .lang-menu{right:auto;left:0}
+[dir=rtl] .marquee .track{animation-direction:reverse}
+[dir=rtl] .feed li,[dir=rtl] .world{direction:ltr}
+:lang(ar) body{font-family:'DM Sans','Segoe UI',Tahoma,sans-serif}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(he) h1,:lang(he) h2,:lang(he) h3,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0}
+:lang(ar) .rotator,:lang(he) .rotator{font-style:normal}
