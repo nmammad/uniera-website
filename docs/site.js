@@ -107,15 +107,20 @@
       if (!f.checkValidity() || !$('#agree').checked) { msg.textContent = M.f_missing; msg.className = 'form-msg err'; return; }
       const data = Object.fromEntries(new FormData(f));
       if (data.botcheck) return;
-      if (!key) {
-        const body = Object.entries(data).filter(([k]) => !['subject', 'from_name', 'botcheck'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
-        location.href = `mailto:${email}?subject=${encodeURIComponent('Website message (theuniera.com)')}&body=${encodeURIComponent(body)}`; return;
-      }
-      data.access_key = key; data.replyto = data.email;
       const b = $('button', f); b.disabled = true; b.textContent = M.f_sending;
       try {
-        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const j = await r.json(); if (!j.success) throw new Error(j.message);
+        let ok = false;
+        if (key) {
+          data.access_key = key; data.replyto = data.email;
+          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          ok = (await r.json()).success === true;
+        } else {
+          const body = { ...data, _subject: data.subject, _replyto: data.email, _template: 'table', _captcha: 'false' };
+          delete body.subject; delete body.from_name; delete body.botcheck;
+          const r = await fetch(`https://formsubmit.co/ajax/${email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+          const j = await r.json(); ok = j.success === true || j.success === 'true';
+        }
+        if (!ok) throw new Error('not sent');
         f.reset(); msg.textContent = M.f_ok; msg.className = 'form-msg ok';
       } catch (_) { msg.textContent = M.f_err; msg.className = 'form-msg err'; }
       b.disabled = false; b.textContent = M.f_send;
